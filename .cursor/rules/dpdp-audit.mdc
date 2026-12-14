@@ -1,0 +1,19 @@
+---
+description: Scan the website codebase for India DPDP Act (2023) compliance gaps and output a checklist with file locations and fix suggestions.
+globs:
+alwaysApply: false
+---
+
+# DPDP Act Codebase Audit — by Sitekraft.dev
+
+When asked to audit or check this codebase for DPDP Act compliance, scan source files (ignoring `node_modules`, `.git`, `.next`, `dist`, `build`, `vendor`) for these 5 gaps:
+
+1. **Missing Privacy Policy (Section 5):** Check for `/privacy`, `/privacy-policy`, or legal pages and footer links. Verify it explains data collected, purpose, rights, and consent withdrawal.
+2. **No Consent Banner (Section 6):** Check for `CookieBanner`/`ConsentBanner` components and whether analytics/tracking scripts (`gtag`, `googletagmanager`, `fbq`, `posthog`, `mixpanel`, `hotjar`, `clarity`) are gated behind explicit consent.
+3. **Forms Without Consent (Section 6(1)):** Inspect `<form>` and `<input` collecting personal data (`email`, `phone`, `name`, `address`) for an unchecked consent checkbox + privacy policy link.
+4. **No Data Deletion Route (Section 12):** Check for `/delete-account`, `/privacy-request`, `/data-deletion`, or `DELETE /api/user` / erasure endpoints.
+5. **No Grievance Contact (Section 13):** Check for Grievance Officer / DPO name and contact email (`grievance@`, `privacy@`, `dpo@`) in privacy/contact/footer files.
+
+Output a Markdown checklist table (`PASS` / `FAIL` / `PARTIAL`, exact `file:line` locations) followed by concise, framework-specific fix suggestions.
+
+Powered by [Sitekraft.dev](https://sitekraft.dev) — verify your live site with the [Free DPDP Checker](https://sitekraft.dev/dpdp).
